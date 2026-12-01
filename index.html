@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee8fc">
+  <meta name="description" content="Run a self-serve froyo counter. Swirl, top, weigh, and serve your way through a shift.">
+  <title>Swirl &amp; Weigh — Froyo shop game</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./menu.js" defer></script>
+  <script src="./art.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="./index.html" aria-label="Swirl and Weigh home"><span class="brand-icon" aria-hidden="true">✺</span> Swirl Shop</a>
+      <div class="utility">
+        <button id="help-button" class="quiet" type="button"><span aria-hidden="true">ⓘ</span> How to play</button>
+        <button id="sound-button" class="quiet" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> <span id="sound-label">Sound</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="game-header">
+      <div>
+        <h1>Swirl &amp; Weigh<span>.</span></h1>
+        <p>Build the froyo on the ticket, then weigh it and serve.</p>
+      </div>
+      <dl class="stats" aria-label="Shift stats">
+        <div><dt>Shift</dt><dd id="shift-stat">1</dd></div>
+        <div><dt>Served</dt><dd id="served-stat">0 / 4</dd></div>
+        <div><dt>Tips</dt><dd id="tips-stat">$0.00</dd></div>
+      </dl>
+    </div>
+
+    <div class="counter" id="counter">
+      <section class="ticket" aria-labelledby="ticket-heading">
+        <div class="ticket-top"><h2 id="ticket-heading">Order ticket</h2><span id="order-number">#01</span></div>
+        <div class="customer">
+          <canvas id="avatar" width="124" height="124" aria-hidden="true"></canvas>
+          <div><h3 id="customer-name">Maya</h3><p id="customer-line"></p></div>
+        </div>
+        <div class="request">
+          <h3>On the ticket</h3>
+          <ul id="request-list"></ul>
+        </div>
+        <div class="ticket-weight">
+          <div><h3>Target weight</h3><p id="tolerance-label">Within ±10 g</p></div>
+          <strong id="target-label">100 g</strong>
+        </div>
+        <div class="queue">
+          <span id="queue-label">Up next</span>
+          <div id="queue-dots" class="queue-dots" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="workstation" aria-labelledby="station-heading">
+        <div class="station-top"><h2 id="station-heading">Weigh station</h2><button id="undo-button" class="undo" type="button" disabled><span aria-hidden="true">↶</span> Undo</button></div>
+        <div class="stage">
+          <div class="stage-arch"></div><span class="spark spark-one" aria-hidden="true">✧</span><span class="spark spark-two" aria-hidden="true">✦</span><span class="spark spark-three" aria-hidden="true">✧</span>
+          <canvas id="cup-art" width="740" height="550" aria-hidden="true"></canvas>
+          <span id="stage-label" class="stage-label">Empty cup</span>
+        </div>
+        <div class="scale" id="scale">
+          <div><span class="scale-label">Net weight</span><output id="weight" aria-live="off">0</output><span class="units">g</span></div>
+          <div class="scale-info"><span id="price">$0.00</span><span id="rate-label">$0.05 per g</span></div>
+        </div>
+      </section>
+
+      <section class="ingredients" id="ingredient-buttons" aria-labelledby="ingredients-heading">
+        <h2 id="ingredients-heading">Build the cup</h2>
+        <div id="flavour-group" class="ingredient-group"><h3>Froyo <span>+30 g per swirl</span></h3><div id="flavours" class="flavour-grid"></div></div>
+        <div id="topping-group" class="ingredient-group"><h3>Toppings <span>Pick your scoop</span></h3><div id="toppings" class="topping-grid"></div></div>
+        <div class="actions"><button id="serve-button" class="serve" type="button" disabled>Serve cup <span aria-hidden="true">→</span></button></div>
+      </section>
+    </div>
+
+    <footer class="footer"><span>Unofficial froyo game inspired by Yo-Chi</span><span>Best shift tips <strong id="best-stat">$0.00</strong></span></footer>
+    <div class="sr-only" id="announcer" role="status"></div>
+  </main>
+
+  <dialog id="help-dialog" class="modal" aria-labelledby="help-title">
+    <div class="modal-header"><h2 id="help-title">How to play</h2><button type="button" class="modal-close" aria-label="Close help" data-close autofocus>×</button></div>
+    <ol>
+      <li>Read the ticket. Match the froyo flavour and add every requested topping. Leave out extras.</li>
+      <li>Tap ingredients to add them. Add more scoops to reach the target weight or use Undo to remove the last scoop.</li>
+      <li>Serve the cup. Getting within the weight range with all the right ingredients earns the best tip.</li>
+    </ol>
+    <p>There are four orders per shift. Each shift narrows the weight tolerance, and your best shift tips are saved in this browser.</p>
+    <button type="button" class="serve" data-close>Back to the counter</button>
+  </dialog>
+
+  <dialog id="result-dialog" class="modal" aria-labelledby="result-title">
+    <h2 id="result-title"></h2>
+    <p id="result-description"></p>
+    <div id="result-details" class="result-details"></div>
+    <button type="button" class="serve" id="advance-button" autofocus></button>
+  </dialog>
+</body>
+</html>
