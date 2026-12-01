@@ -21,6 +21,11 @@ const TOPPINGS = {
 };
 
 const MENU = { ...FLAVOURS, ...TOPPINGS };
+const PORTION_LABELS = ["Light", "Small", "Regular", "Generous", "Heaped"];
+
+function portionFor(id, size = 3) {
+  return { id, grams: Math.round(MENU[id].weight * size / 3) };
+}
 
 const CUSTOMERS = {
   Maya: { shirt: "#7157a9", background: "#efd1ed", skin: "#b87353", hair: "#382136", cut: "buns" },
